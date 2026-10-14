@@ -10,10 +10,10 @@ public class AdresseIP implements Comparable<AdresseIP> {
   private final int[] octets;
 
   /**
-   * Construit une adresse IP à partir d'une chaine de caractères
+   * Construit une adresse IP depuis une chaine de caractère et vérifie sa validitée
    *
-   * @param ip la chaine qui represente l'adresse IP
-   * @throws IllegalArgumentException si le format de l'adresse IP est pas valide
+   * @param ip la chaîne qui represente l'adresse IP
+   * @throws IllegalArgumentException si le format de l'adresse IP est invalide
    */
   public AdresseIP(String ip) {
     if (ip == null) {
@@ -39,15 +39,31 @@ public class AdresseIP implements Comparable<AdresseIP> {
     this.ip = trimmed;
   }
 
+  /**
+   * Retourne la chaine de caracteres représentant l'adresse IP
+   *
+   * @return l'adresse IP sous forme de String
+   */
   public String getIp() {
     return ip;
   }
 
+  /**
+   * Retourne la représentation texte de l'adresse IP
+   *
+   * @return la chaîne de l'adresse IP
+   */
   @Override
   public String toString() {
     return ip;
   }
 
+  /**
+   * Vérifie l'égalité entre cette adresse IP et un autre objet
+   *
+   * @param o l'objet à comparer
+   * @return true si les 2 objets représentent la même adresse IP, false sinon
+   */
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -60,11 +76,22 @@ public class AdresseIP implements Comparable<AdresseIP> {
     return Objects.equals(ip, adresseIp.ip);
   }
 
+  /**
+   * Calcule le code de hashage de l'adresse IP pour les collections
+   *
+   * @return le hash code de l'adresse IP
+   */
   @Override
   public int hashCode() {
     return Objects.hash(ip);
   }
 
+  /**
+   * Compare cette adresse IP avec une autre octet par octet (ordre numérique)
+   *
+   * @param other l'autre adresse IP à comparer
+   * @return un entier négatif, zéro ou positif selon l'ordre numérique des octets
+   */
   @Override
   public int compareTo(AdresseIP other) {
     for (int i = 0; i < 4; i++) {

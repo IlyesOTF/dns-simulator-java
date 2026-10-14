@@ -7,16 +7,22 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 /**
- * Tests unitaires pour AdresseIP, NomMachine et DnsItem.
+ * Tests unitaires pour les classes AdresseIP, NomMachine et DnsItem
  */
 public class DnsModelTest {
 
+  /**
+   * Vérifie la création et le formatage d'une adresse IP valide
+   */
   @Test
   public void testAdresseIpValide() {
     AdresseIP ip = new AdresseIP("193.51.31.90");
     assertEquals("193.51.31.90", ip.toString());
   }
 
+  /**
+   * Vérifie qu'une exception est levée pour des formats d'adresse IP invalides
+   */
   @Test
   public void testAdresseIpInvalide() {
     assertThrows(IllegalArgumentException.class, () -> new AdresseIP(null));
@@ -25,6 +31,9 @@ public class DnsModelTest {
     assertThrows(IllegalArgumentException.class, () -> new AdresseIP("193.51.abc.90"));
   }
 
+  /**
+   * Vérifie que la comparaison entre 2 adresses IP s'effectue numériquement octet par octet
+   */
   @Test
   public void testAdresseIpComparaison() {
     AdresseIP ip1 = new AdresseIP("193.51.25.24");
@@ -32,6 +41,9 @@ public class DnsModelTest {
     assertTrue(ip1.compareTo(ip2) < 0);
   }
 
+  /**
+   * Vérifie l'extraction du nom de machine et du nom de domaine pour un nom qualifié valide
+   */
   @Test
   public void testNomMachineValide() {
     NomMachine nom = new NomMachine("www.uvsq.fr");
@@ -40,6 +52,9 @@ public class DnsModelTest {
     assertEquals("uvsq.fr", nom.getNomDomaine());
   }
 
+  /**
+   * Vérifie qu'une exception est levée pour les noms qualifiés mal formés
+   */
   @Test
   public void testNomMachineInvalide() {
     assertThrows(IllegalArgumentException.class, () -> new NomMachine(null));
@@ -48,6 +63,9 @@ public class DnsModelTest {
     assertThrows(IllegalArgumentException.class, () -> new NomMachine("www."));
   }
 
+  /**
+   * Vérifie le bon fonctionnement des accesseurs et de l'affichage d'un DnsItem
+   */
   @Test
   public void testDnsItem() {
     AdresseIP ip = new AdresseIP("193.51.31.90");

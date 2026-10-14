@@ -2,6 +2,7 @@ package fr.uvsq.cprog.collex;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -14,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Tests unitaires pour les commandes du DNS
+ * Tests unitaires pour toutes les classes qui implémente l'interface Commande
  */
 public class CommandeTest {
 
@@ -97,5 +98,33 @@ public class CommandeTest {
         "193.51.31.154 poste.uvsq.fr"
     );
     assertEquals(expectedIp, lsIp.execute(dns));
+  }
+
+  /**
+   * Verifie l'ajout d'un item via AjouterItemCommande et la gestion d'erreur en cas de doublon
+   */
+  @Test
+  public void testAjouterItemCommande() {
+    AdresseIP ip = new AdresseIP("193.51.25.24");
+    NomMachine nom = new NomMachine("pikachu.uvsq.fr");
+    AjouterItemCommande addOk = new AjouterItemCommande(ip, nom);
+    assertEquals(ip, addOk.getAdresseIp());
+    assertEquals(nom, addOk.getNomMachine());
+    assertNull(addOk.execute(dns));
+
+    Commande addDoublon = new AjouterItemCommande(
+        new AdresseIP("193.51.25.90"),
+        new NomMachine("www.uvsq.fr")
+    );
+    assertEquals("ERREUR : Le nom de machine existe deja", addDoublon.execute(dns));
+  }
+
+  /**
+   * Verifie que QuitterCommande s'execute sans erreur et retourne null
+   */
+  @Test
+  public void testQuitterCommande() {
+    Commande quit = new QuitterCommande();
+    assertNull(quit.execute(dns));
   }
 }

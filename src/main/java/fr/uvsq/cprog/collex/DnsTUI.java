@@ -85,7 +85,7 @@ public class DnsTUI {
     }
 
     if (tokens.length == 1) {
-      if (first.matches("^\\d+\\.\\d+\\.\\d+\\.\\d+$")) {
+      if (Character.isDigit(first.charAt(0))) {
         try {
           return new RechercheNomCommande(new AdresseIP(first));
         } catch (IllegalArgumentException e) {

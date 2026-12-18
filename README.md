@@ -1,5 +1,7 @@
 # Simulateur DNS en Java
 
+**Projet du cours de Complément de programmation, M1 IRS (Informatique, Réseaux et Systèmes), Université Paris-Saclay.**
+
 Simulateur de résolution DNS en ligne de commande, écrit en Java 17.
 
 > **À noter :** ce projet **simule** le fonctionnement d'un serveur DNS. Il ne parle pas le protocole DNS sur le réseau (pas d'UDP/53, pas de format de paquet DNS). La « base de données » est une table nom ↔ adresse IP lue depuis un fichier texte, que l'on interroge via un petit interpréteur de commandes.
@@ -59,7 +61,3 @@ ERREUR : Le nom de machine existe deja
 ```
 
 Sous Windows, remplacer `./mvnw` par `mvnw.cmd`.
-
----
-
-Projet réalisé dans le cadre du M1 IRS Paris-Saclay (cours de complément de programmation).

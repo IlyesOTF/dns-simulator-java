@@ -1,22 +1,18 @@
 # Simulateur DNS en Java
 
-**Projet du cours de Complément de programmation, M1 IRS (Informatique, Réseaux et Systèmes), Université Paris-Saclay.**
+TP du cours de Complément de programmation, M1 IRS (Informatique, Réseaux et Systèmes) à l'Université Paris-Saclay.
 
-Simulateur de résolution DNS en ligne de commande, écrit en Java 17.
+Un petit programme en ligne de commande qui fait comme un DNS : on lui donne un nom de machine, il répond l'adresse IP, et inversement. Pour être clair, ce n'est pas un vrai serveur DNS : il n'écoute pas sur le réseau et ne parle pas le protocole DNS. La « base » est un fichier texte avec une ligne par machine (`nom.qualifie.machine adr.es.se.ip`), chargé au démarrage.
 
-> **À noter :** ce projet **simule** le fonctionnement d'un serveur DNS. Il ne parle pas le protocole DNS sur le réseau (pas d'UDP/53, pas de format de paquet DNS). La « base de données » est une table nom ↔ adresse IP lue depuis un fichier texte, que l'on interroge via un petit interpréteur de commandes.
+## Ce qu'on peut faire
 
-## Fonctionnalités
+On tape les commandes dans l'invite :
 
-| Commande | Effet |
-|---|---|
-| `nom.qualifie.machine` | Affiche l'adresse IP de la machine (résolution directe) |
-| `adr.es.se.ip` | Affiche le nom qualifié associé à l'adresse (résolution inverse) |
-| `ls [-a] domaine` | Liste les machines d'un domaine, triées par nom, ou par adresse IP avec `-a` |
-| `add adr.es.se.ip nom.qualifie.machine` | Ajoute une entrée et met à jour le fichier ; erreur si l'IP ou le nom existe déjà |
-| `quit` / `exit` | Quitte l'application |
-
-Exemple de session :
+- un nom de machine (`www.exemple.fr`) pour avoir son adresse IP ;
+- une adresse IP (`10.0.0.1`) pour avoir le nom de la machine ;
+- `ls exemple.fr` pour lister les machines d'un domaine, triées par nom, ou `ls -a exemple.fr` pour les trier par adresse ;
+- `add 10.0.0.2 mail.exemple.fr` pour ajouter une entrée, qui est aussi écrite dans le fichier ; si le nom ou l'adresse existe déjà, on a une erreur ;
+- `quit` ou `exit` pour sortir.
 
 ```text
 > www.exemple.fr
@@ -31,33 +27,19 @@ www.exemple.fr
 ERREUR : Le nom de machine existe deja
 ```
 
-## Conception
+## Comment c'est organisé
 
-- **Modèle** : `AdresseIP`, `NomMachine` (validation des formats) et `DnsItem` (une entrée de la table).
-- **`Dns`** : charge la table au démarrage, recherche par IP, par nom ou par domaine, et persiste les ajouts dans le fichier.
-- **Patron Commande** : chaque action (`RechercheIpCommande`, `RechercheNomCommande`, `ListeDomaineCommande`, `AjouterItemCommande`, `QuitterCommande`) implémente l'interface `Commande` et sa méthode `execute`.
-- **`DnsTUI`** : analyse la saisie de l'utilisateur et renvoie la `Commande` correspondante ; affiche les résultats.
-- **`DnsApp`** : boucle principale (lire la commande → l'exécuter → afficher le résultat).
-- Le chemin du fichier de données est configuré dans `src/main/resources/config.properties` (`dns.file=dns.txt`). Le fichier contient une entrée par ligne : `nom.qualifie.machine adr.es.se.ip`.
+Les classes `AdresseIP` et `NomMachine` vérifient le format de ce qu'on leur passe, et `DnsItem` représente une ligne de la table. La classe `Dns` charge le fichier, fait les recherches (par IP, par nom, par domaine) et enregistre les ajouts. Le nom du fichier n'est pas écrit en dur : il est lu dans `config.properties`.
 
-## Stack
+Pour les commandes, j'ai utilisé le patron Commande : une interface `Commande` avec une méthode `execute`, et une classe par action (`RechercheIpCommande`, `RechercheNomCommande`, `ListeDomaineCommande`, `AjouterItemCommande`, `QuitterCommande`). `DnsTUI` lit ce que l'utilisateur tape et renvoie la bonne commande, et `DnsApp` tourne en boucle : lire, exécuter, afficher. Ajouter une commande revient à écrire une nouvelle classe, sans toucher à la boucle.
 
-- Java 17
-- Maven (via Maven Wrapper, aucune installation requise)
-- JUnit 5 pour les tests unitaires
-- Checkstyle avec les règles de codage Google, exécuté automatiquement à la phase `validate`
+Le projet est en Java 17 avec Maven (le wrapper est inclus, pas besoin d'installer Maven). Les tests sont en JUnit 5 et Checkstyle vérifie le style Google à chaque build.
 
-## Compiler, tester, lancer
+## Lancer le projet
 
 ```bash
-# Compiler, vérifier le style et lancer les tests
-./mvnw verify
-
-# Lancer uniquement les tests
-./mvnw test
-
-# Lancer l'application
-./mvnw compile exec:java
+./mvnw verify              # compile, vérifie le style et lance les tests
+./mvnw compile exec:java   # lance l'application
 ```
 
-Sous Windows, remplacer `./mvnw` par `mvnw.cmd`.
+Sous Windows, c'est `mvnw.cmd` au lieu de `./mvnw`.
